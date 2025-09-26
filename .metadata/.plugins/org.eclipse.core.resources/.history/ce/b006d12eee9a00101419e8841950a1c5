@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<!--  
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Layout</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</head>
+-->
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>var contextPath = "${pageContext.request.contextPath}"</script>
+</head>
+<body>
+<header class="row bg-light p-3 text-center">
+    <div class="col">
+        <img th:src="@{/images/myphoto.jpg}" alt="My Photo" class="rounded-circle" width="100" height="100">
+        <h2 class="mt-2">Website Quản Lý Danh Mục</h2>
+    </div>
+</header>
+
+<main class="container mt-4">
+    <section class="row">
+        <div class="col">
+            <div layout:fragment="content"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="row bg-dark text-white text-center mt-4 p-3">
+    <div class="col">
+        <p>Sinh viên: Nguyễn Huỳnh Thắng - MSSV: 20110726</p>
+    </div>
+</footer>
+</body>
+</html>

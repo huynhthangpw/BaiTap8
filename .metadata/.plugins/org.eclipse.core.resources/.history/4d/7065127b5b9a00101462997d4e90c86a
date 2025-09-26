@@ -1,0 +1,5 @@
+package iostore.demo.repository;
+
+public interface ProductRepository {
+
+}

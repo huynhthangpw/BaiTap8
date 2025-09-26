@@ -1,0 +1,122 @@
+package iostore.demo.service.impl;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.apache.groovy.parser.antlr4.util.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+
+import iostore.demo.entity.CategoryEntity;
+import iostore.demo.repository.CategoryRepository;
+import iostore.demo.service.ICategoryService;
+
+@Service
+public class CategoryServiceImpl implements ICategoryService {
+
+	@Autowired
+	CategoryRepository repo;
+
+	public CategoryServiceImpl(CategoryRepository repo) {
+		this.repo = repo;
+	}
+
+	@Override
+	public <S extends Category> S save(S entity) {
+		if (entity.getCategoryId() == null) {
+			return categoryRepository.save(entity);
+		} else {
+			Optional<Category> opt = findById(entity.getCategoryId());
+			if (opt.isPresent()) {
+				if (StringUtils.isEmpty(entity.getIcon())) {
+					entity.setIcon(opt.get().getIcon());
+				} else {
+					// lấy lại images cũ
+					entity.setIcon(entity.getIcon());
+				}
+			}
+			return categoryRepository.save(entity);
+		}
+	}
+
+	@Override
+	public <S extends CategoryEntity> S save(S entity) {
+		if (entity.getId() == null) {
+			return repo.save(entity);
+		} else {
+			Optional<CategoryEntity> opt = findById(entity.getId());
+			if (opt.isPresent()) {
+				if (StringUtils.isEmpty(entity.getName())) {
+					entity.setName(opt.get().getName());
+				} else {
+					entity.setName(entity.getName());
+				}
+			}
+			return repo.save(entity);
+		}
+	}
+
+	@Override
+	public List<CategoryEntity> findAll() {
+		return repo.findAll();
+	}
+
+	@Override
+	public Page<CategoryEntity> findAll(Pageable pageable) {
+		return repo.findAll(pageable);
+	}
+
+	@Override
+	public List<CategoryEntity> findAll(Sort sort) {
+		return repo.findAll(sort);
+	}
+
+	@Override
+	public List<CategoryEntity> findAllById(Iterable<Long> ids) {
+		return repo.findAllById(ids);
+	}
+
+	@Override
+	public Optional<CategoryEntity> findById(Long id) {
+		return repo.findById(id);
+	}
+
+	@Override
+	public <S extends CategoryEntity> Optional<S> findOne(Example<S> example) {
+		return repo.findOne(example);
+	}
+
+	@Override
+	public long count() {
+		return repo.count();
+	}
+
+	@Override
+	public void deleteById(Long id) {
+		repo.deleteById(id);
+	}
+
+	@Override
+	public void delete(CategoryEntity entity) {
+		repo.delete(entity);
+	}
+
+	@Override
+	public void deleteAll() {
+		repo.deleteAll();
+	}
+
+	@Override
+	public List<CategoryEntity> findByNameContaining(String name) {
+		return repo.findByNameContaining(name);
+	}
+
+	@Override
+	public Page<CategoryEntity> findByNameContaining(String name, Pageable pageable) {
+		return repo.findByNameContaining(name, pageable);
+	}
+}

@@ -1,0 +1,5 @@
+package iostore.demo.config;
+
+public class StorageProperties {
+
+}

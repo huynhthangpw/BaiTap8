@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout_admin}">
+<section class="row" layout:fragment="content">
+    <div class="col-6 offset-3 mt-4">
+        <div class="card">
+            <div class="card-header" th:text="${category.isEdit} ? 'Edit Category' : 'Add New Category'"></div>
+            <div class="card-body">
+                <form th:action="@{/admin/categories/saveOrUpdate}" method="post" th:object="${category}">
+                    <input type="hidden" th:field="*{isEdit}"/>
+
+                    <div class="mb-3" th:if="${category.isEdit}">
+                        <label for="categoryId" class="form-label">Category ID</label>
+                        <input type="text" th:field="*{categoryId}" readonly class="form-control"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Category Name</label>
+                        <input type="text" th:field="*{name}" class="form-control"/>
+                        <div class="text-danger" th:if="${#fields.hasErrors('name')}" 
+                             th:errors="*{name}"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a th:href="@{/admin/categories}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</html>

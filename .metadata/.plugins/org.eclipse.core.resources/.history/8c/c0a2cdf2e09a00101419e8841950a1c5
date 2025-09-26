@@ -1,0 +1,16 @@
+package iostore.demo.service;
+
+public interface StorageService {
+
+	void init();
+
+	void delete(String storeFilename) throws Exception;
+
+	Path load(String filename);
+
+	Resource loadAsResource(String filename);
+
+	void store(MultipartFile file, String storeFilename);
+
+	String getSorageFilename(MultipartFile file, String id);
+}

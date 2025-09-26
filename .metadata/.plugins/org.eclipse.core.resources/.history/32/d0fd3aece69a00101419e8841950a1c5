@@ -1,0 +1,5 @@
+package iostore.demo.exception;
+
+public class StorageFileNotFoundException {
+
+}

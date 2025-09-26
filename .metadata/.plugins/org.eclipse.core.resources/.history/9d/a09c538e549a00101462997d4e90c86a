@@ -1,0 +1,5 @@
+package iostore.demo.entity;
+
+public class ProductEntity {
+
+}

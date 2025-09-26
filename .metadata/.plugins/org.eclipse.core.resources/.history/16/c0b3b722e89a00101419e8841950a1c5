@@ -1,0 +1,15 @@
+package iostore.demo.controller.api;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(path = "/api/category")
+
+public class CategoryAPIController {
+
+	@Autowired
+	private ICategoryService categoryService;
+	@Autowired
+	IStorageService storageService;
+}
